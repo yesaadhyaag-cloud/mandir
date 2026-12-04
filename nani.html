@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>श्री हनुमान मंदिर (Hanuman Ji Mandir)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #421d09 0%, #170902 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #ffdf8e;
+      padding: 20px 15px 40px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: 28px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 12px rgba(255, 165, 0, 0.7);
+      text-align: center;
+    }
+
+    .mandir-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shikhar {
+      width: 350px;
+      height: 110px;
+      background: linear-gradient(180deg, #753b19 0%, #4a220b 100%);
+      clip-path: polygon(50% 0%, 88% 55%, 100% 100%, 0% 100%, 12% 55%);
+      border-bottom: 5px solid #d4af37;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .flag { font-size: 24px; filter: drop-shadow(0 0 8px #ff7b00); }
+    .om-top { font-size: 24px; font-weight: bold; color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); }
+
+    .toran {
+      width: 370px;
+      height: 28px;
+      background: linear-gradient(90deg, #5c2d12, #8b4513, #5c2d12);
+      border: 3px solid #d4af37;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 15px;
+      color: #ffd700;
+      z-index: 5;
+    }
+
+    .bell { display: inline-block; cursor: pointer; }
+    .bell-ring { animation: swingBell 0.6s ease-in-out 3; }
+
+    @keyframes swingBell {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(22deg); }
+      75% { transform: rotate(-22deg); }
+    }
+
+    .mandir-frame {
+      width: 340px;
+      height: 390px;
+      background: #260b01;
+      border-left: 16px solid #5c2d12;
+      border-right: 16px solid #5c2d12;
+      border-bottom: 16px solid #4a230d;
+      position: relative;
+      display: flex;
+      perspective: 1100px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .sanctum {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center 44%, #ffcf56 0%, #d95300 48%, #471400 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 10px 10px;
+      z-index: 1;
+    }
+
+    .mantra-banner {
+      background: rgba(74, 20, 0, 0.78);
+      border: 1.5px solid #ffd700;
+      color: #ffe680;
+      padding: 3px 14px;
+      border-radius: 15px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .halo {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3b0 0%, #ff9f1c 58%, rgba(255, 111, 0, 0) 76%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 35px #ffae00;
+      animation: pulseGlow 2.5s infinite alternate;
+      position: relative;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(0.97); box-shadow: 0 0 25px #ff9e00; }
+      to { transform: scale(1.03); box-shadow: 0 0 45px #ffe066; }
+    }
+
+    .hanuman-svg {
+      width: 190px;
+      height: 195px;
+      filter: drop-shadow(0 6px 10px rgba(45, 10, 0, 0.55));
+    }
+    /* Rotating Aarti Thali */
+    .aarti-orbit {
+      position: absolute;
+      width: 225px;
+      height: 225px;
+      top: 48px;
+      left: 50%;
+      margin-left: -112.5px;
+      pointer-events: none;
+      display: none;
+      z-index: 4;
+      animation: orbitAarti 4s linear infinite;
+    }
+
+    .aarti-orbit.active { display: block; }
+
+    .aarti-thali {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, #ffe066, #b8860b);
+      border: 2px solid #fff3b0;
+      border-radius: 50%;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 26px;
+      box-shadow: 0 0 20px #ffd700;
+      animation: counterRotate 4s linear infinite;
+    }
+
+    @keyframes orbitAarti {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes counterRotate {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(-360deg); }
+    }
+
+    .diya-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: rgba(54, 15, 0, 0.75);
+      border-top: 2px solid #ffd700;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .diya {
+      font-size: 24px;
+      animation: flicker 0.9s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(0.95); filter: drop-shadow(0 0 4px #ff9900); }
+      to { transform: scale(1.08); filter: drop-shadow(0 0 12px #fff066); }
+    }
+
+    /* Wooden Doors */
+    .door {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, #7a3e1d 0%, #52260e 50%, #3d1b09 100%);
+      border: 3px solid #c99a2e;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 12px;
+      cursor: pointer;
+      z-index: 3;
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      backface-visibility: hidden;
+    }
+
+    .door-left { border-right: 2px solid #2b1205; transform-origin: left center; }
+    .door-right { border-left: 2px solid #2b1205; transform-origin: right center; }
+
+    .mandir-frame.open .door-left { transform: rotateY(-108deg); }
+    .mandir-frame.open .door-right { transform: rotateY(108deg); }
+
+    .panel {
+      width: 80%;
+      height: 38%;
+      border: 2px solid #d4af37;
+      border-radius: 8px;
+      background: rgba(43, 18, 5, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      color: #ffd700;
+    }
+
+    .handle-row { width: 100%; display: flex; align-items: center; }
+    .door-left .handle-row { justify-content: flex-end; }
+    .door-right .handle-row { justify-content: flex-start; }
+
+    .handle {
+      width: 14px;
+      height: 36px;
+      background: radial-gradient(circle, #ffe066, #b8860b);
+      border-radius: 8px;
+      border: 1px solid #5c3a00;
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    }
+
+    .pedestal {
+      width: 390px;
+      height: 28px;
+      background: linear-gradient(180deg, #6d3819, #3d1b09);
+      border-top: 3px solid #d4af37;
+      border-radius: 4px 4px 12px 12px;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.85);
+    }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 650px;
+    }
+
+    .btn {
+      background: linear-gradient(180deg, #ff9f1c, #e06d00);
+      color: #1f0a00;
+      border: 2px solid #ffe066;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 140, 0, 0.35);
+      transition: transform 0.15s;
+    }
+
+    .btn.sing {
+      background: linear-gradient(180deg, #ffd700, #f59e0b);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn:hover { transform: scale(1.05); }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 15px;
+      color: #ffe6a3;
+      text-align: center;
+      min-height: 24px;
+    }
+
+    .chalisa-box {
+      display: none;
+      max-width: 580px;
+      width: 100%;
+      margin-top: 20px;
+      background: rgba(54, 18, 4, 0.94);
+      border: 2px solid #d4af37;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      line-height: 1.85;
+      font-size: 16px;
+      color: #fff2cc;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .chalisa-box.show { display: block; }
+    .chalisa-box h2 { color: #ffd700; margin-bottom: 12px; font-size: 22px; }
+    .chalisa-label { color: #ff9f1c; font-weight: bold; display: block; margin: 10px 0 6px; }
+
+    .verse {
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .verse.active-verse {
+      background: rgba(255, 215, 0, 0.22);
+      border: 1px solid #ffd700;
+      color: #ffffff;
+      font-weight: bold;
+      transform: scale(1.02);
+    }
+
+    .flower {
+      position: fixed;
+      top: -30px;
+      font-size: 24px;
+      animation: fallDown 3.5s linear forwards;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚩 श्री हनुमान मंदिर 🚩</h1>
+
+  <div class="mandir-wrapper">
+    <div class="shikhar">
+      <div class="flag">🚩</div>
+      <div class="om-top">ॐ</div>
+    </div>
+
+    <div class="toran">
+      <span>🌼</span>
+      <span class="bell" id="bell1" onclick="ringBell()">🔔</span>
+      <span>🌺</span>
+      <span class="bell" id="bell2" onclick="ringBell()">🔔</span>
+      <span>🌼</span>
+    </div>
+
+    <div class="mandir-frame" id="mandir-frame">
+      <div class="sanctum">
+        <div class="mantra-banner">॥ जय श्री राम • जय बजरंगबली ॥</div>
+
+        <div class="aarti-orbit" id="aarti-orbit">
+          <div class="aarti-thali">🪔</div>
+        </div>
+
+        <div class="halo">
+          <svg class="hanuman-svg" viewBox="0 0 220 230" xmlns="http://w3.org">
+            <defs>
+              <radialGradient id="skinGrad" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="#ffb067"/>
+                <stop offset="100%" stop-color="#e86a17"/>
+              </radialGradient>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff099"/>
+                <stop offset="50%" stop-color="#ffd700"/>
+                <stop offset="100%" stop-color="#b87700"/>
+              </linearGradient>
+              <linearGradient id="dhotiGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ff8c00"/>
+                <stop offset="100%" stop-color="#c93b00"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Ornate Mukut (Crown) -->
+            <path d="M84 54 L92 28 L100 40 L110 14 L120 40 L128 28 L136 54 Z" fill="url(#goldGrad)" stroke="#7a3e00" stroke-width="2"/>
+            <rect x="82" y="52" width="56" height="10" rx="5" fill="url(#goldGrad)" stroke="#7a3e00" stroke-width="2"/>
+            <circle cx="110" cy="36" r="4.5" fill="#d90429"/>
+            <circle cx="95" cy="46" r="2.5" fill="#00b4d8"/>
+            <circle cx="125" cy="46" r="2.5" fill="#00b4d8"/>
+
+            <!-- Ears & Kundal (Golden Earrings) -->
+            <ellipse cx="83" cy="82" rx="6" ry="10" fill="url(#skinGrad)" stroke="#7a3e00" stroke-width="1.8"/>
+            <ellipse cx="137" cy="82" rx="6" ry="10" fill="url(#skinGrad)" stroke="#7a3e00" stroke-width="1.8"/>
+            <circle cx="82" cy="93" r="5" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+            <circle cx="138" cy="93" r="5" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+
+            <!-- Face -->
+            <path d="M86 62 Q110 56 134 62 Q138 86 130 100 Q110 112 90 100 Q82 86 86 62 Z" fill="url(#skinGrad)" stroke="#7a3e00" stroke-width="2"/>
+            <ellipse cx="110" cy="94" rx="17" ry="12" fill="#ffc48c" stroke="#8c4308" stroke-width="1.5"/>
+
+            <!-- Tilak -->
+            <path d="M106 64 L110 78 L114 64" fill="none" stroke="#d90429" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="110" cy="71" r="2" fill="#ffd700"/>
+
+            <!-- Expressive Peaceful Eyes -->
+            <path d="M93 74 Q99 70 104 74" fill="none" stroke="#4a1c00" stroke-width="2" stroke-linecap="round"/>
+            <path d="M116 74 Q121 70 127 74" fill="none" stroke="#4a1c00" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="99" cy="79" rx="4.2" ry="2.8" fill="#ffffff"/>
+            <circle cx="99" cy="79" r="2.1" fill="#2b0d00"/>
+            <ellipse cx="121" cy="79" rx="4.2" ry="2.8" fill="#ffffff"/>
+            <circle cx="121" cy="79" r="2.1" fill="#2b0d00"/>
+
+            <!-- Nose & Serene Smile -->
+            <path d="M108 85 Q110 87 112 85" fill="none" stroke="#7a3e00" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M102 96 Q110 102 118 96" fill="none" stroke="#7a3e00" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Shoulders, Janeu & Garland -->
+            <path d="M74 114 Q110 104 146 114 L140 162 L80 162 Z" fill="url(#skinGrad)" stroke="#7a3e00" stroke-width="2"/>
+            <path d="M92 110 L132 158" stroke="#fff3b0" stroke-width="2.5"/>
+            <path d="M88 112 Q110 152 132 112" fill="none" stroke="#ffd700" stroke-width="5"/>
+            <path d="M91 112 Q110 146 129 112" fill="none" stroke="#e63946" stroke-width="3" stroke-dasharray="4 3"/>
+
+            <!-- Golden Gada -->
+            <rect x="48" y="68" width="8" height="110" rx="4" fill="url(#goldGrad)" stroke="#6e3800" stroke-width="2"/>
+            <circle cx="52" cy="58" r="19" fill="url(#goldGrad)" stroke="#6e3800" stroke-width="2.2"/>
+            <circle cx="52" cy="58" r="9" fill="#ff9f1c" stroke="#6e3800" stroke-width="1.5"/>
+            <ellipse cx="56" cy="126" rx="11" ry="9" fill="url(#skinGrad)" stroke="#7a3e00" stroke-width="2"/>
+
+            <!-- Blessing Hand (Abhaya Mudra) -->
+            <path d="M144 115 Q162 122 158 138 L142 136" fill="url(#skinGrad)" stroke="#7a3e00" stroke-width="2"/>
+            <rect x="148" y="106" width="16" height="22" rx="7" fill="url(#skinGrad)" stroke="#7a3e00" stroke-width="2"/>
+            <circle cx="156" cy="117" r="3.5" fill="#d90429"/>
+
+            <!-- Saffron Pitambara Dhoti -->
+            <path d="M76 160 L144 160 L154 206 L66 206 Z" fill="url(#dhotiGrad)" stroke="#6e2600" stroke-width="2"/>
+            <path d="M76 160 L144 160 L146 168 L74 168 Z" fill="url(#goldGrad)"/>
+            <line x1="110" y1="168" x2="110" y2="206" stroke="#ffd700" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="diya-row">
+          <span class="diya">🪔</span>
+          <span style="font-size:13px; color:#ffd700; font-weight:bold;">श्री हनुमान जी</span>
+          <span class="diya">🪔</span>
+        </div>
+      </div>
+
+      <div class="door door-left" onclick="toggleDoors()">
+        <div class="panel">卐</div>
+        <div class="handle-row"><div class="handle"></div></div>
+        <div class="panel">🪷</div>
+      </div>
+
+      <div class="door door-right" onclick="toggleDoors()">
+        <div class="panel">卐</div>
+        <div class="handle-row"><div class="handle"></div></div>
+        <div class="panel">🪷</div>
+      </div>
+    </div>
+
+    <div class="pedestal"></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="door-btn" onclick="toggleDoors()">🙏 पट खोलें (Open Doors)</button>
+    <button class="btn sing" id="sing-btn" onclick="toggleSingChalisa()">🎵 Sing Chalisa of Hanuman</button>
+    <button class="btn" id="aarti-btn" onclick="toggleAarti()">🪔 आरती करें (Aarti)</button>
+    <button class="btn" onclick="ringBell()">🔔 घंटी बजाएं (Bell)</button>
+    <button class="btn" onclick="showerFlowers()">🌸 पुष्प वर्षा (Flowers)</button>
+    <button class="btn" onclick="toggleChalisa()">📜 पढ़े (Read Chalisa)</button>
+  </div>
+
+  <div class="status-note" id="status-note">🚪 मंदिर के पट अभी बंद हैं — दर्शन के लिए पट खोलें</div>
+
+  <div class="chalisa-box" id="chalisa-box">
+    <h2>॥ श्री हनुमान चालीसा ॥</h2>
+
+    <span class="chalisa-label">॥ दोहा ॥</span>
+    <div class="verse" data-verse="0">
+      श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि ।<br>
+      बरनउँ रघुबर बिमल जसु जो दायकु फल चारि ॥
+    </div>
+    <div class="verse" data-verse="1">
+      बुद्धिहीन तनु जानिके सुमिरौं पवन-कुमार ।<br>
+      बल बुधि बिद्या देहु मोहिं हरहु कलेस बिकार ॥
+    </div>
+
+    <span class="chalisa-label">॥ चौपाई ॥</span>
+    <div class="verse" data-verse="2">
+      जय हनुमान ज्ञान गुन सागर । जय कपीस तिहुँ लोक उजागर ॥ १ ॥<br>
+      राम दूत अतुलित बल धामा । अंजनि-पुत्र पवनसुत नामा ॥ २ ॥
+    </div>
+    <div class="verse" data-verse="3">
+      महाबीर बिक्रम बजरंगी । कुमति निवार सुमति के संगी ॥ ३ ॥<br>
+      कंचन बरन बिराज सुबेसा । कानन कुण्डल कुंचित केसा ॥ ४ ॥
+    </div>
+    <div class="verse" data-verse="4">
+      हाथ बज्र औ ध्वजा बिराजै । काँधे मूँज जनेऊ साजै ॥ ५ ॥<br>
+      संकर सुवन केसरीनंदन । तेज प्रताप महा जग बन्दन ॥ ६ ॥
+    </div>
+    <div class="verse" data-verse="5">
+      बिद्यावान गुनी अति चातुर । राम काज करिबे को आतुर ॥ ७ ॥<br>
+      प्रभु चरित्र सुनिबे को रसिया । राम लखन सीता मन बसिया ॥ ८ ॥
+    </div>
+    <div class="verse" data-verse="6">
+      संकट कटै मिटै सब पीरा । जो सुमिरै हनुमत बलबीरा ॥ ३६ ॥<br>
+      जै जै जै हनुमान गोसाईं । कृपा करहु गुरुदेव की नाईं ॥ ३७ ॥
+    </div>
+
+    <span class="chalisa-label">॥ दोहा ॥</span>
+    <div class="verse" data-verse="7">
+      पवनतनय संकट हरन मंगल मूरति रूप ।<br>
+      राम लखन सीता सहित हृदय बसहु सुर भूप ॥
+    </div>
+  </div>
+  <script>
+    let isOpen = false;
+    let isAartiOn = false;
+    let isSinging = false;
+    let droneCtx = null;
+    let droneNodes = [];
+
+    function toggleDoors() {
+      const frame = document.getElementById("mandir-frame");
+      const btn = document.getElementById("door-btn");
+      const note = document.getElementById("status-note");
+
+      isOpen = !isOpen;
+      if (isOpen) {
+        frame.classList.add("open");
+        btn.textContent = "🚪 पट बंद करें (Close Doors)";
+        note.textContent = "🙏 जय श्री राम! श्री हनुमान जी के शुभ दर्शन करें 🙏";
+        ringBell();
+        showerFlowers();
+      } else {
+        frame.classList.remove("open");
+        btn.textContent = "🙏 पट खोलें (Open Doors)";
+        note.textContent = "🚪 मंदिर के पट बंद कर दिए गए हैं";
+        document.getElementById("aarti-orbit").classList.remove("active");
+        isAartiOn = false;
+        document.getElementById("aarti-btn").textContent = "🪔 आरती करें (Aarti)";
+        stopSinging();
+      }
+    }
+
+    function toggleAarti() {
+      if (!isOpen) toggleDoors();
+      const orbit = document.getElementById("aarti-orbit");
+      const btn = document.getElementById("aarti-btn");
+      const note = document.getElementById("status-note");
+
+      isAartiOn = !isAartiOn;
+      if (isAartiOn) {
+        orbit.classList.add("active");
+        btn.textContent = "⏹️ आरती रोकें (Stop Aarti)";
+        note.textContent = "🪔 आरती कीजै हनुमान लला की • जय बजरंगबली 🪔";
+        ringBell();
+        showerFlowers();
+      } else {
+        orbit.classList.remove("active");
+        btn.textContent = "🪔 आरती करें (Aarti)";
+      }
+    }
+
+    function toggleChalisa() {
+      const box = document.getElementById("chalisa-box");
+      box.classList.toggle("show");
+      if (box.classList.contains("show")) {
+        box.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function startTanpuraDrone() {
+      try {
+        droneCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const droneFreqs = [130.81, 196.00, 261.63];
+        droneFreqs.forEach((freq) => {
+          const osc = droneCtx.createOscillator();
+          const gain = droneCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, droneCtx.currentTime);
+          gain.gain.setValueAtTime(0.035, droneCtx.currentTime);
+          osc.connect(gain);
+          gain.connect(droneCtx.destination);
+          osc.start();
+          droneNodes.push(osc);
+        });
+      } catch (e) {}
+    }
+
+    function stopTanpuraDrone() {
+      droneNodes.forEach((osc) => {
+        try { osc.stop(); } catch (e) {}
+      });
+      droneNodes = [];
+      if (droneCtx) {
+        try { droneCtx.close(); } catch (e) {}
+        droneCtx = null;
+      }
+    }
+
+    function toggleSingChalisa() {
+      if (isSinging) {
+        stopSinging();
+        return;
+      }
+
+      if (!isOpen) toggleDoors();
+
+      const box = document.getElementById("chalisa-box");
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth" });
+
+      const btn = document.getElementById("sing-btn");
+      const note = document.getElementById("status-note");
+      const verses = document.querySelectorAll(".verse");
+
+      isSinging = true;
+      btn.textContent = "⏹️ Stop Singing Chalisa";
+      note.textContent = "🎵 श्री हनुमान चालीसा पाठ जारी है... (Singing Hanuman Chalisa)";
+
+      startTanpuraDrone();
+
+      let idx = 0;
+
+      function speakNextVerse() {
+        if (!isSinging || idx >= verses.length) {
+          stopSinging();
+          note.textContent = "🙏 बोलो सियावर रामचंद्र की जय! पवनसुत हनुमान की जय! 🙏";
+          ringBell();
+          showerFlowers();
+          return;
+        }
+
+        verses.forEach((v) => v.classList.remove("active-verse"));
+        const currentEl = verses[idx];
+        currentEl.classList.add("active-verse");
+        currentEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const cleanText = currentEl.innerText.replace(/॥.*?॥/g, "");
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = "hi-IN";
+          utter.rate = 0.85;
+          utter.pitch = 1.05;
+          utter.onend = () => {
+            idx++;
+            setTimeout(speakNextVerse, 400);
+          };
+          utter.onerror = () => {
+            idx++;
+            setTimeout(speakNextVerse, 2500);
+          };
+          window.speechSynthesis.speak(utter);
+        } else {
+          setTimeout(() => {
+            idx++;
+            speakNextVerse();
+          }, 3500);
+        }
+      }
+
+      speakNextVerse();
+    }
+
+    function stopSinging() {
+      isSinging = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      stopTanpuraDrone();
+      document.getElementById("sing-btn").textContent = "🎵 Sing Chalisa of Hanuman";
+      document.querySelectorAll(".verse").forEach((v) => v.classList.remove("active-verse"));
+    }
+
+    function ringBell() {
+      const b1 = document.getElementById("bell1");
+      const b2 = document.getElementById("bell2");
+      b1.classList.remove("bell-ring");
+      b2.classList.remove("bell-ring");
+      void b1.offsetWidth;
+      b1.classList.add("bell-ring");
+      b2.classList.add("bell-ring");
+
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const bellFreqs = [261.63, 329.63, 392.00, 523.25];
+        bellFreqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, ctx.currentTime);
+          gain.gain.setValueAtTime(0.18 / (idx + 1), ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.8);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 1.8);
+        });
+      } catch (e) {}
+    }
+
+    function showerFlowers() {
+      const flowers = ["🌸", "🌺", "🌼", "🌹", "🪷", "✨"];
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "flower";
+          el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3500);
+        }, i * 90);
+      }
+    }
+  </script>
+
+</body>
+</html>
